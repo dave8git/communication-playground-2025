@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Electron IPC Visual Playground</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <h1>Electron IPC Communication Map</h1>
+
+    <div class="ipc-container">
+
+        <!-- MAIN PROCESS -->
+        <section class="process main">
+            <h2>Main Process</h2>
+
+            <div class="api">
+                <h3>ipcMain</h3>
+                <div class="method handle">handle('do-something')</div>
+                <div class="method on">on('pong')</div>
+            </div>
+
+            <div class="api">
+                <h3>BrowserWindow</h3>
+                <div class="method send">webContents.send('ping')</div>
+            </div>
+        </section>
+
+        <!-- PRELOAD -->
+        <section class="process preload">
+            <h2>Preload</h2>
+
+            <div class="api">
+                <h3>contextBridge</h3>
+                <div class="method expose">exposeInMainWorld</div>
+            </div>
+
+            <div class="api">
+                <h3>ipcRenderer</h3>
+                <div class="method on">on('ping')</div>
+                <div class="method send">send('pong')</div>
+                <div class="method invoke">invoke('do-something')</div>
+            </div>
+        </section>
+
+        <!-- RENDERER -->
+        <section class="process renderer">
+            <h2>Renderer (Web Page)</h2>
+
+            <div class="api">
+                <h3>window.electronAPI</h3>
+                <button>ping(callback)</button>
+                <button>pong(message)</button>
+                <button>invoke()</button>
+            </div>
+
+            <pre class="code">
+window.electronAPI.ping(cb)
+window.electronAPI.pong("pong 🏓")
+await window.electronAPI.invoke()
+      </pre>
+        </section>
+
+        <!-- ARROWS -->
+        <div class="arrow ping">Main ➜ Renderer (ping)</div>
+        <div class="arrow pong">Renderer ➜ Main (pong)</div>
+        <div class="arrow invoke">Renderer ⇄ Main (invoke/handle)</div>
+
+    </div>
+
+</body>
+
+</html>
