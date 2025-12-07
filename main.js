@@ -33,13 +33,39 @@ function createWindow() {
     });
 }
 
+// IPCs
+ipcMain.handle('do-something', async (event, arg) => {  // ---> HANDLE
+    console.log('Received in handler - ipc - handle - mainjs', arg);
+    await new Promise(resolve => setTimeout(resolve, 500)); // resolve jest bo jest to czesc promise'a, gdyby by cos takiego: setTimeout(() => resolve("done"), 500); to by zwrocilo "done"
+    return {
+        success: true,
+        message: "Main process handled the requuest",
+        timestamp: newDate().toISOString(),
+        receivedData: arg
+    };
+});
+
+ipcMain.on('pong',  (event, message) => { 
+    console.log('pong message', message);
+    mainWindow.webContents('pong-received', {
+        message: 'main got the pong',
+        original: message,
+    });
+});
+
+setInterval(() => {
+    if (mainWindow && !mainWindow.isDestroyed()) { // sprawdzamy czy okno jest
+        mainWindow.webContents.send('ping', {
+            message: 'Ping from main',
+            timestamp: newDate().toISOString(),
+        });
+    };
+}, 3000);
+
 // lifecycle
 
 app.whenReady().then(() => {
     createWindow();
-
-    // IPCs
-    ipcHandlers(mainWindow);
 });
 
 app.on('before-quit', () => {
