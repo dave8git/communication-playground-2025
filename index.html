@@ -52,9 +52,9 @@
 
             <div class="api">
                 <h3>window.electronAPI</h3>
-                <button>ping(callback)</button>
-                <button>pong(message)</button>
-                <button>invoke()</button>
+                <button id="ping-btn">ping(callback)</button>
+                <button id="pong-btn">pong(message)</button>
+                <button id="invoke-btn">invoke()</button>
             </div>
 
             <pre class="code">
@@ -72,5 +72,5 @@ await window.electronAPI.invoke()
     </div>
 
 </body>
-
+<script src="renderer.js"></script>
 </html>
